@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Prasana Kumar A Profile Avatar">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="48" fill="url(#bg)"/>
+  <circle cx="160" cy="122" r="46" fill="none" stroke="url(#ring)" stroke-width="5"/>
+  <circle cx="160" cy="122" r="38" fill="#1e293b"/>
+  <path d="M84 268c8-44 38-68 76-68s68 24 76 68" fill="#1e293b" stroke="url(#ring)" stroke-width="5" stroke-linecap="round"/>
+  <text x="160" y="133" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#e2e8f0">PK</text>
+</svg>

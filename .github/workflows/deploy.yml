@@ -1,0 +1,121 @@
+name: Deploy to InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  ci-gate:
+    name: Pre-Deploy Verification
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_password
+          MYSQL_DATABASE: prasana_portfolio_test
+          MYSQL_USER: portfolio_user
+          MYSQL_PASSWORD: ci_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo, pdo_mysql, fileinfo, mbstring, gd, json
+          tools: composer:v2
+          coverage: none
+
+      - name: Validate composer.json & syntax
+        run: |
+          composer validate --strict
+          composer install --prefer-dist --no-interaction --no-progress
+          composer lint
+
+      - name: Run full test suite
+        env:
+          APP_ENV: testing
+          APP_DEBUG: 'true'
+          TEST_DB_HOST: 127.0.0.1
+          TEST_DB_PORT: '3306'
+          TEST_DB_DATABASE: prasana_portfolio_test
+          TEST_DB_USERNAME: portfolio_user
+          TEST_DB_PASSWORD: ci_test_password
+        run: ./vendor/bin/phpunit --testdox --fail-on-deprecation
+
+  deploy:
+    name: Build & Deploy via FTP
+    needs: ci-gate
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo, pdo_mysql, fileinfo, mbstring, gd, json
+          tools: composer:v2
+          coverage: none
+
+      - name: Install production dependencies & build dist/
+        run: |
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+          php scripts/build.php --strict
+
+      - name: Deploy dist/ to InfinityFree via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: loose
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            uploads/profile/*
+            uploads/projects/*
+            uploads/certificates/*
+            uploads/resumes/*
+            !uploads/**/.gitkeep
+            _private/.env
+            _private/storage/logs/*.log
+            _private/storage/backups/*.sql
+            **/.git*
+
+      - name: Post-deploy HTTP verification
+        if: ${{ secrets.SITE_URL != '' }}
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          base="${SITE_URL%/}"
+          home_code=$(curl -s -o /dev/null -w "%{http_code}" "${base}/")
+          env_code=$(curl -s -o /dev/null -w "%{http_code}" "${base}/_private/.env")
+          echo "Homepage HTTP status: ${home_code}"
+          echo "_private/.env HTTP status: ${env_code}"
+          test "${home_code}" = "200"
+          test "${env_code}" = "403" -o "${env_code}" = "404"

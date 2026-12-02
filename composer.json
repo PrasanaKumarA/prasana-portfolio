@@ -1,0 +1,47 @@
+{
+    "name": "prasanakumara/portfolio-cms",
+    "description": "Production-quality dynamic developer portfolio and administrative CMS built with OOP PHP 8.2+ and MySQL/MariaDB.",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Prasana Kumar A",
+            "homepage": "https://github.com/PrasanaKumarA"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-fileinfo": "*",
+        "ext-mbstring": "*",
+        "ext-gd": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/functions.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --testdox",
+        "lint": "php -r 'foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(\".\")) as $f) { if ($f->getExtension() === \"php\" && !str_contains($f->getPathname(), \"/vendor/\") && !str_contains($f->getPathname(), \"/dist/\")) { system(\"php -l \" . escapeshellarg($f->getPathname()), $rc); if ($rc !== 0) exit($rc); } }'",
+        "build": "php scripts/build.php",
+        "health": "php scripts/health-check.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

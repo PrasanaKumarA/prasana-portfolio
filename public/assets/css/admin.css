@@ -1,0 +1,106 @@
+:root,
+[data-theme="dark"] {
+    --admin-bg: #070d1d;
+    --admin-sidebar: #0b142a;
+    --admin-surface: #111f3f;
+    --admin-border: rgba(148, 163, 184, 0.16);
+    --admin-text: #f1f5f9;
+    --admin-muted: #94a3b8;
+    --admin-accent: #3b82f6;
+}
+
+[data-theme="light"] {
+    --admin-bg: #f1f5f9;
+    --admin-sidebar: #0f172a;
+    --admin-surface: #ffffff;
+    --admin-border: #e2e8f0;
+    --admin-text: #0f172a;
+    --admin-muted: #64748b;
+    --admin-accent: #2563eb;
+}
+
+body.admin-body {
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    min-height: 100vh;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 265px;
+    flex-shrink: 0;
+    background-color: var(--admin-sidebar);
+    color: #e2e8f0;
+    border-right: 1px solid rgba(148, 163, 184, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar .nav-link {
+    color: #cbd5e1;
+    border-radius: 0.45rem;
+    padding: 0.5rem 0.78rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    background-color: rgba(59, 130, 246, 0.22);
+    color: #fff;
+}
+
+.admin-sidebar-section {
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    padding: 0.75rem 0.75rem 0.25rem;
+    font-weight: 700;
+}
+
+.admin-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    background-color: var(--admin-surface);
+    border-bottom: 1px solid var(--admin-border);
+    padding: 0.8rem 1.25rem;
+}
+
+.admin-card {
+    background-color: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 0.75rem;
+}
+
+.admin-stat-card {
+    background-color: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 0.75rem;
+    padding: 1.15rem;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -280px;
+        z-index: 1050;
+        transition: left 0.2s ease;
+    }
+    .admin-sidebar.open {
+        left: 0;
+    }
+}

@@ -1,0 +1,34 @@
+# Environment secrets (never commit!)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build artifacts
+/vendor/
+/dist/
+/node_modules/
+
+# Runtime logs and database backups
+/storage/logs/*.log
+/storage/backups/*.sql
+/storage/backups/*.sql.gz
+!/storage/logs/.gitkeep
+!/storage/backups/.gitkeep
+
+# User-uploaded media (protected on production and excluded from git)
+/public/uploads/profile/*
+/public/uploads/projects/*
+/public/uploads/certificates/*
+/public/uploads/resumes/*
+!/public/uploads/**/.gitkeep
+!/public/uploads/.htaccess
+
+# Testing & IDE caches
+.phpunit.result.cache
+.phpunit.cache/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
