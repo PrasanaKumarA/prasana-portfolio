@@ -97,21 +97,24 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           dangerous-clean-slate: false
           exclude: |
-            uploads/profile/*
-            uploads/projects/*
-            uploads/certificates/*
-            uploads/resumes/*
-            !uploads/**/.gitkeep
-            _private/.env
-            _private/storage/logs/*.log
-            _private/storage/backups/*.sql
             **/.git*
+            **/.git*/**
+            uploads/profile/**
+            uploads/projects/**
+            uploads/certificates/**
+            uploads/resumes/**
+            _private/.env
+            _private/storage/logs/**
+            _private/storage/backups/**
 
       - name: Post-deploy HTTP verification
-        if: ${{ secrets.SITE_URL != '' }}
         env:
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
+          if [ -z "${SITE_URL:-}" ]; then
+            echo "SITE_URL secret not set; skipping HTTP check."
+            exit 0
+          fi
           base="${SITE_URL%/}"
           home_code=$(curl -s -o /dev/null -w "%{http_code}" "${base}/")
           env_code=$(curl -s -o /dev/null -w "%{http_code}" "${base}/_private/.env")
