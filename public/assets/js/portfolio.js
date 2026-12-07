@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Theme toggle persistence
     const root = document.documentElement;
     const toggleButtons = document.querySelectorAll('[data-theme-toggle]');
 
+    // 1. Theme toggle & persistence
     function syncThemeButtons(theme) {
         toggleButtons.forEach(function (btn) {
             const icon = btn.querySelector('[data-theme-icon]');
@@ -27,27 +27,84 @@ document.addEventListener('DOMContentLoaded', function () {
             root.setAttribute('data-bs-theme', next);
             try {
                 localStorage.setItem('pka_theme', next);
-            } catch (e) {
-                // Ignore storage errors
-            }
+            } catch (e) {}
             syncThemeButtons(next);
         });
     });
 
-    // 2. Close mobile navbar when anchor clicked
+    // 2. Sticky navbar elevation & active section indicator
+    const navShell = document.getElementById('navShell');
+    if (navShell) {
+        const onScroll = function () {
+            navShell.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    const navLinks = document.querySelectorAll('.portfolio-navbar .nav-link[href*="#"]');
+    const sections = document.querySelectorAll('main section[id]');
+    if ('IntersectionObserver' in window && navLinks.length > 0 && sections.length > 0) {
+        const spyObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(function (link) {
+                    const href = link.getAttribute('href') || '';
+                    link.classList.toggle('active', href.endsWith('#' + id));
+                });
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(function (sec) {
+            spyObserver.observe(sec);
+        });
+    }
+
+    // 3. Lightweight scroll reveal (respects prefers-reduced-motion)
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    if (!prefersReduced && 'IntersectionObserver' in window && revealItems.length > 0) {
+        root.classList.add('js-reveal');
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        revealItems.forEach(function (el) {
+            revealObserver.observe(el);
+        });
+    } else {
+        revealItems.forEach(function (el) {
+            el.classList.add('is-visible');
+        });
+    }
+
+    // 4. Close mobile navbar when anchor clicked
     const navCollapse = document.getElementById('portfolioNav');
     if (navCollapse && window.bootstrap) {
         navCollapse.querySelectorAll('a.nav-link').forEach(function (link) {
             link.addEventListener('click', function () {
                 if (navCollapse.classList.contains('show')) {
-                    const instance = window.bootstrap.Collapse.getOrCreateInstance(navCollapse);
-                    instance.hide();
+                    window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
                 }
             });
         });
     }
 
-    // 3. Project category filtering
+    // 5. Back to top interaction
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
+    }
+
+    // 6. Project category filtering
     const filterButtons = document.querySelectorAll('[data-project-filter]');
     const projectCards = document.querySelectorAll('[data-project-card]');
     if (filterButtons.length > 0 && projectCards.length > 0) {
@@ -70,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 4. Contact form AJAX enhancement with validation & loading state
+    // 7. Contact form AJAX enhancement with validation & loading state
     const contactForm = document.getElementById('portfolioContactForm');
     if (contactForm) {
         const feedbackBox = document.getElementById('contactFormFeedback');

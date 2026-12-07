@@ -1,6 +1,9 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h5 fw-bold mb-0">Experience Management</h2>
-    <a href="/admin/experience/create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Experience</a>
+    <div>
+        <h2 class="h5 fw-bold mb-0">Experience Management</h2>
+        <div class="small text-muted-custom">Maintain roles, fellowships, timelines, and responsibilities.</div>
+    </div>
+    <a href="/admin/experience/create" class="btn btn-sm btn-primary-brand"><i class="bi bi-plus-lg me-1"></i> Add Experience</a>
 </div>
 
 <div class="admin-card p-3 mb-3">
@@ -27,7 +30,7 @@
             </select>
         </div>
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
+            <button type="submit" class="btn btn-sm btn-outline-brand">Filter</button>
         </div>
     </form>
 </div>
@@ -46,22 +49,22 @@
             </thead>
             <tbody>
                 <?php if ($items === []): ?>
-                    <tr><td colspan="5" class="text-center text-secondary py-4">No experience records found.</td></tr>
+                    <tr><td colspan="5" class="text-center text-muted-custom py-4">No experience records found.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($items as $item): ?>
                     <tr>
-                        <td><?= (int) $item['display_order'] ?></td>
+                        <td class="font-mono-code small"><?= (int) $item['display_order'] ?></td>
                         <td>
                             <div class="fw-bold"><?= e($item['role']) ?></div>
-                            <div class="small text-secondary"><?= e($item['organization']) ?></div>
+                            <div class="small text-muted-custom"><?= e($item['organization']) ?></div>
                         </td>
-                        <td class="small">
+                        <td class="small font-mono-code">
                             <?= e(format_date($item['start_date'], 'M Y')) ?> –
                             <?= !empty($item['end_date']) ? e(format_date($item['end_date'], 'M Y')) : 'Present' ?>
                         </td>
                         <td><?= (int) $item['is_visible'] === 1 ? '<span class="badge text-bg-success">Visible</span>' : '<span class="badge text-bg-secondary">Hidden</span>' ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="/admin/experience/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="/admin/experience/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-brand">Edit</a>
                             <form method="POST" action="/admin/experience/<?= (int) $item['id'] ?>/delete" class="d-inline" data-confirm="Delete experience at '<?= e($item['organization']) ?>'?">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

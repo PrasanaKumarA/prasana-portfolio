@@ -1,8 +1,9 @@
-<div class="admin-card p-4 p-md-5 shadow-lg">
+<div class="auth-card p-4 p-md-5">
     <div class="text-center mb-4">
-        <span class="badge text-bg-primary px-3 py-2 mb-2">Portfolio CMS</span>
+        <div class="admin-monogram mx-auto mb-3" style="width: 44px; height: 44px; font-size: 1rem;">PK</div>
+        <div class="small font-mono-code text-uppercase text-muted-custom mb-1">Prasana Kumar A</div>
         <h1 class="h4 fw-bold mb-1">Administrator Sign In</h1>
-        <p class="small text-secondary mb-0">Authorized access only.</p>
+        <p class="small text-muted-custom mb-0">Authorized CMS management console.</p>
     </div>
 
     <?= \App\Core\View::partial('flash', ['flashes' => $flashes ?? []]) ?>
@@ -22,7 +23,7 @@
         <?= csrf_field() ?>
 
         <div class="mb-3">
-            <label for="identity" class="form-label">Username or Email</label>
+            <label for="identity" class="form-label small fw-semibold">Username or Email</label>
             <input type="text"
                    id="identity"
                    name="identity"
@@ -34,7 +35,7 @@
         </div>
 
         <div class="mb-4">
-            <label for="password" class="form-label">Password</label>
+            <label for="password" class="form-label small fw-semibold">Password</label>
             <input type="password"
                    id="password"
                    name="password"
@@ -43,13 +44,13 @@
                    required>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+        <button type="submit" class="btn btn-primary-brand w-100 py-2">
             <i class="bi bi-shield-lock me-1"></i> Sign In
         </button>
     </form>
 
-    <div class="text-center mt-4">
-        <a href="/" class="small text-secondary text-decoration-none">
+    <div class="text-center mt-4 pt-3 border-top border-secondary-subtle">
+        <a href="/" class="small text-muted-custom text-decoration-none">
             <i class="bi bi-arrow-left me-1"></i> Back to Public Portfolio
         </a>
     </div>

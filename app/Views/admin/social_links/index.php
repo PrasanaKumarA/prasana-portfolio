@@ -1,6 +1,9 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h5 fw-bold mb-0">Social Links Management</h2>
-    <a href="/admin/social-links/create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Link</a>
+    <div>
+        <h2 class="h5 fw-bold mb-0">Social Links Management</h2>
+        <div class="small text-muted-custom">Manage GitHub, LinkedIn, YouTube, email, and other profile links.</div>
+    </div>
+    <a href="/admin/social-links/create" class="btn btn-sm btn-primary-brand"><i class="bi bi-plus-lg me-1"></i> Add Link</a>
 </div>
 
 <div class="admin-card p-3 mb-3">
@@ -25,7 +28,7 @@
             </select>
         </div>
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
+            <button type="submit" class="btn btn-sm btn-outline-brand">Filter</button>
         </div>
     </form>
 </div>
@@ -44,16 +47,16 @@
             </thead>
             <tbody>
                 <?php if ($items === []): ?>
-                    <tr><td colspan="5" class="text-center text-secondary py-4">No social links configured.</td></tr>
+                    <tr><td colspan="5" class="text-center text-muted-custom py-4">No social links configured.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($items as $item): ?>
                     <tr>
-                        <td><?= (int) $item['display_order'] ?></td>
-                        <td><i class="bi <?= e($item['icon']) ?> me-1 text-info"></i><strong><?= e($item['label']) ?></strong> <span class="small text-secondary">(<?= e($item['platform']) ?>)</span></td>
+                        <td class="font-mono-code small"><?= (int) $item['display_order'] ?></td>
+                        <td><i class="bi <?= e($item['icon']) ?> me-2 text-primary"></i><strong><?= e($item['label']) ?></strong> <span class="small text-muted-custom">(<?= e($item['platform']) ?>)</span></td>
                         <td class="small text-truncate" style="max-width: 280px;"><?= e($item['url']) ?></td>
                         <td><?= (int) $item['is_visible'] === 1 ? '<span class="badge text-bg-success">Visible</span>' : '<span class="badge text-bg-secondary">Hidden</span>' ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="/admin/social-links/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="/admin/social-links/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-brand">Edit</a>
                             <form method="POST" action="/admin/social-links/<?= (int) $item['id'] ?>/delete" class="d-inline" data-confirm="Delete social link '<?= e($item['label']) ?>'?">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

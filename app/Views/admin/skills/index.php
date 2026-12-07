@@ -1,6 +1,9 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h5 fw-bold mb-0">Skills Management</h2>
-    <a href="/admin/skills/create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Skill</a>
+    <div>
+        <h2 class="h5 fw-bold mb-0">Skills Management</h2>
+        <div class="small text-muted-custom">Organize technical skills, categories, featured highlights, and ordering.</div>
+    </div>
+    <a href="/admin/skills/create" class="btn btn-sm btn-primary-brand"><i class="bi bi-plus-lg me-1"></i> Add Skill</a>
 </div>
 
 <div class="admin-card p-3 mb-3">
@@ -38,7 +41,7 @@
             </select>
         </div>
         <div class="col-md-1 d-grid">
-            <button type="submit" class="btn btn-sm btn-outline-primary">Apply</button>
+            <button type="submit" class="btn btn-sm btn-outline-brand">Apply</button>
         </div>
     </form>
 </div>
@@ -58,17 +61,17 @@
             </thead>
             <tbody>
                 <?php if ($items === []): ?>
-                    <tr><td colspan="6" class="text-center text-secondary py-4">No skills found.</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted-custom py-4">No skills found.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($items as $item): ?>
                     <tr>
-                        <td><?= (int) $item['display_order'] ?></td>
-                        <td><i class="bi <?= e($item['icon']) ?> me-1 text-info"></i><strong><?= e($item['name']) ?></strong></td>
+                        <td class="font-mono-code small"><?= (int) $item['display_order'] ?></td>
+                        <td><i class="bi <?= e($item['icon']) ?> me-2 text-primary"></i><strong><?= e($item['name']) ?></strong></td>
                         <td><?= e($item['category_name']) ?></td>
-                        <td><?= (int) $item['is_featured'] === 1 ? '<span class="badge text-bg-info">Featured</span>' : '<span class="text-secondary small">No</span>' ?></td>
+                        <td><?= (int) $item['is_featured'] === 1 ? '<span class="badge text-bg-primary">Featured</span>' : '<span class="text-muted-custom small">Standard</span>' ?></td>
                         <td><?= (int) $item['is_active'] === 1 ? '<span class="badge text-bg-success">Active</span>' : '<span class="badge text-bg-secondary">Inactive</span>' ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="/admin/skills/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="/admin/skills/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-brand">Edit</a>
                             <form method="POST" action="/admin/skills/<?= (int) $item['id'] ?>/delete" class="d-inline" data-confirm="Delete skill '<?= e($item['name']) ?>'?">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

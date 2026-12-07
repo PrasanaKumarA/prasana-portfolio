@@ -32,9 +32,10 @@ $robots = $seo['robots'] ?? 'index, follow';
     <script src="<?= e(asset_url('js/theme-init.js')) ?>"></script>
     <link rel="stylesheet" href="<?= e(asset_url('vendor/bootstrap/css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('vendor/bootstrap-icons/bootstrap-icons.min.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('css/tokens.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('css/portfolio.css')) ?>">
 </head>
-<body>
+<body class="portfolio-body">
 <a class="skip-link" href="#mainContent">Skip to content</a>
 
 <?= \App\Core\View::partial('public_nav', compact('profile', 'settings', 'certifications')) ?>

@@ -9,9 +9,11 @@
     <script src="<?= e(asset_url('js/theme-init.js')) ?>"></script>
     <link rel="stylesheet" href="<?= e(asset_url('vendor/bootstrap/css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('vendor/bootstrap-icons/bootstrap-icons.min.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('css/tokens.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('css/admin.css')) ?>">
 </head>
 <body class="admin-body">
+<div id="adminBackdrop" class="admin-backdrop" aria-hidden="true"></div>
 <div class="admin-wrapper">
     <?= \App\Core\View::partial('admin_sidebar', [
         'activeNav' => $activeNav ?? '',
@@ -25,8 +27,10 @@
         ]) ?>
 
         <main class="p-3 p-lg-4 flex-grow-1">
-            <?= \App\Core\View::partial('flash', ['flashes' => $flashes ?? []]) ?>
-            <?= $content ?>
+            <div class="container-fluid px-0" style="max-width: 1380px;">
+                <?= \App\Core\View::partial('flash', ['flashes' => $flashes ?? []]) ?>
+                <?= $content ?>
+            </div>
         </main>
     </div>
 </div>

@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Engineering Project Preview">
   <defs>
     <linearGradient id="projBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a1120"/>
-      <stop offset="100%" stop-color="#172554"/>
+      <stop offset="0%" stop-color="#050a15"/>
+      <stop offset="60%" stop-color="#0d1628"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
     </linearGradient>
   </defs>
   <rect width="800" height="450" fill="url(#projBg)"/>
-  <g stroke="#2563eb" stroke-opacity="0.22" stroke-width="1">
+  <g stroke="#3b82f6" stroke-opacity="0.14" stroke-width="1">
     <line x1="0" y1="90" x2="800" y2="90"/>
     <line x1="0" y1="180" x2="800" y2="180"/>
     <line x1="0" y1="270" x2="800" y2="270"/>
@@ -16,14 +21,14 @@
     <line x1="480" y1="0" x2="480" y2="450"/>
     <line x1="640" y1="0" x2="640" y2="450"/>
   </g>
-  <rect x="200" y="105" width="400" height="240" rx="14" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.5" stroke-width="2"/>
-  <circle cx="226" cy="130" r="6" fill="#ef4444"/>
-  <circle cx="246" cy="130" r="6" fill="#f59e0b"/>
-  <circle cx="266" cy="130" r="6" fill="#10b981"/>
-  <rect x="230" y="165" width="140" height="14" rx="7" fill="#38bdf8" fill-opacity="0.8"/>
-  <rect x="230" y="195" width="290" height="10" rx="5" fill="#475569"/>
-  <rect x="230" y="217" width="240" height="10" rx="5" fill="#475569"/>
-  <rect x="230" y="239" width="200" height="10" rx="5" fill="#475569"/>
-  <rect x="230" y="278" width="95" height="28" rx="6" fill="#2563eb"/>
-  <rect x="337" y="278" width="95" height="28" rx="6" fill="#7c3aed" fill-opacity="0.85"/>
+  <rect x="190" y="95" width="420" height="260" rx="16" fill="#0b1222" stroke="url(#accent)" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="222" cy="126" r="5.5" fill="#64748b"/>
+  <circle cx="242" cy="126" r="5.5" fill="#3b82f6"/>
+  <circle cx="262" cy="126" r="5.5" fill="#8b5cf6"/>
+  <rect x="224" y="162" width="165" height="12" rx="6" fill="url(#accent)"/>
+  <rect x="224" y="192" width="320" height="9" rx="4.5" fill="#334155"/>
+  <rect x="224" y="214" width="265" height="9" rx="4.5" fill="#334155"/>
+  <rect x="224" y="236" width="215" height="9" rx="4.5" fill="#1e293b"/>
+  <rect x="224" y="278" width="108" height="30" rx="7" fill="#3b82f6"/>
+  <rect x="344" y="278" width="108" height="30" rx="7" fill="#121e36" stroke="#8b5cf6" stroke-opacity="0.65"/>
 </svg>

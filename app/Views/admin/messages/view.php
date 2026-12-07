@@ -2,13 +2,13 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom border-secondary-subtle">
         <div>
             <h2 class="h5 fw-bold mb-1"><?= e($item['subject']) ?></h2>
-            <div class="small text-secondary">
+            <div class="small text-muted-custom">
                 From <strong><?= e($item['sender_name']) ?></strong> &lt;<a href="mailto:<?= e($item['sender_email']) ?>"><?= e($item['sender_email']) ?></a>&gt;
                 · Received <?= e(format_date($item['created_at'], 'M d, Y H:i')) ?>
             </div>
         </div>
-        <div class="d-flex gap-2">
-            <a href="/admin/messages" class="btn btn-sm btn-outline-secondary">Back to Inbox</a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/admin/messages" class="btn btn-sm btn-outline-brand">Back to Inbox</a>
             <?php if ((int) $item['is_read'] === 1): ?>
                 <form method="POST" action="/admin/messages/<?= (int) $item['id'] ?>/unread" class="d-inline">
                     <?= csrf_field() ?>
@@ -22,9 +22,9 @@
         </div>
     </div>
 
-    <div class="p-3 rounded border border-secondary-subtle mb-3" style="white-space: pre-wrap;"><?= e($item['message_body']) ?></div>
+    <div class="p-4 rounded border border-secondary-subtle mb-3" style="white-space: pre-wrap; background: var(--bg-canvas-alt);"><?= e($item['message_body']) ?></div>
 
-    <div class="small text-secondary">
-        IP Address: <code><?= e($item['ip_address'] ?? 'N/A') ?></code>
+    <div class="small text-muted-custom font-mono-code">
+        IP Address: <?= e($item['ip_address'] ?? 'N/A') ?>
     </div>
 </div>

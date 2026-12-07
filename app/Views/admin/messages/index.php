@@ -1,5 +1,8 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h5 fw-bold mb-0">Contact Messages</h2>
+    <div>
+        <h2 class="h5 fw-bold mb-0">Contact Messages</h2>
+        <div class="small text-muted-custom">Review, filter, mark read/unread, and manage contact form submissions.</div>
+    </div>
 </div>
 
 <div class="admin-card p-3 mb-3">
@@ -25,7 +28,7 @@
             </select>
         </div>
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
+            <button type="submit" class="btn btn-sm btn-outline-brand">Filter</button>
         </div>
     </form>
 </div>
@@ -44,7 +47,7 @@
             </thead>
             <tbody>
                 <?php if ($items === []): ?>
-                    <tr><td colspan="5" class="text-center text-secondary py-4">No messages found.</td></tr>
+                    <tr><td colspan="5" class="text-center text-muted-custom py-4">No messages in inbox.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($items as $item): ?>
                     <tr class="<?= (int) $item['is_read'] === 0 ? 'fw-semibold' : '' ?>">
@@ -55,14 +58,14 @@
                         </td>
                         <td>
                             <div><?= e($item['sender_name']) ?></div>
-                            <div class="small text-secondary"><?= e($item['sender_email']) ?></div>
+                            <div class="small text-muted-custom"><?= e($item['sender_email']) ?></div>
                         </td>
                         <td>
                             <a href="/admin/messages/<?= (int) $item['id'] ?>" class="text-decoration-none"><?= e($item['subject']) ?></a>
                         </td>
-                        <td class="small text-secondary text-nowrap"><?= e(format_date($item['created_at'], 'M d, Y H:i')) ?></td>
+                        <td class="small text-muted-custom text-nowrap"><?= e(format_date($item['created_at'], 'M d, Y H:i')) ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="/admin/messages/<?= (int) $item['id'] ?>" class="btn btn-sm btn-outline-info">Open</a>
+                            <a href="/admin/messages/<?= (int) $item['id'] ?>" class="btn btn-sm btn-outline-brand">Open</a>
                             <?php if ((int) $item['is_read'] === 0): ?>
                                 <form method="POST" action="/admin/messages/<?= (int) $item['id'] ?>/read" class="d-inline">
                                     <?= csrf_field() ?>

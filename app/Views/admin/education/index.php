@@ -1,6 +1,9 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h5 fw-bold mb-0">Education Management</h2>
-    <a href="/admin/education/create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Education</a>
+    <div>
+        <h2 class="h5 fw-bold mb-0">Education Management</h2>
+        <div class="small text-muted-custom">Maintain academic qualifications, institutions, years, and scores.</div>
+    </div>
+    <a href="/admin/education/create" class="btn btn-sm btn-primary-brand"><i class="bi bi-plus-lg me-1"></i> Add Education</a>
 </div>
 
 <div class="admin-card p-3 mb-3">
@@ -26,7 +29,7 @@
             </select>
         </div>
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
+            <button type="submit" class="btn btn-sm btn-outline-brand">Filter</button>
         </div>
     </form>
 </div>
@@ -46,17 +49,17 @@
             </thead>
             <tbody>
                 <?php if ($items === []): ?>
-                    <tr><td colspan="6" class="text-center text-secondary py-4">No education records found.</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted-custom py-4">No education records found.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($items as $item): ?>
                     <tr>
-                        <td><?= (int) $item['display_order'] ?></td>
+                        <td class="font-mono-code small"><?= (int) $item['display_order'] ?></td>
                         <td><strong><?= e($item['qualification']) ?></strong></td>
                         <td><?= e($item['institution']) ?><?= !empty($item['location']) ? ' · ' . e($item['location']) : '' ?></td>
-                        <td class="small"><?= e((string) ($item['end_year'] ?? '')) ?> <?= !empty($item['score_value']) ? '(' . e($item['score_value']) . ')' : '' ?></td>
+                        <td class="small font-mono-code"><?= e((string) ($item['end_year'] ?? '')) ?> <?= !empty($item['score_value']) ? '(' . e($item['score_value']) . ')' : '' ?></td>
                         <td><?= (int) $item['is_visible'] === 1 ? '<span class="badge text-bg-success">Visible</span>' : '<span class="badge text-bg-secondary">Hidden</span>' ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="/admin/education/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="/admin/education/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-brand">Edit</a>
                             <form method="POST" action="/admin/education/<?= (int) $item['id'] ?>/delete" class="d-inline" data-confirm="Delete education record?">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

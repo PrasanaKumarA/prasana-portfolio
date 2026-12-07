@@ -1,6 +1,9 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h5 fw-bold mb-0">Certifications Management</h2>
-    <a href="/admin/certifications/create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Certification</a>
+    <div>
+        <h2 class="h5 fw-bold mb-0">Certifications Management</h2>
+        <div class="small text-muted-custom">Publish verified certifications, verification links, and certificate PDFs/images.</div>
+    </div>
+    <a href="/admin/certifications/create" class="btn btn-sm btn-primary-brand"><i class="bi bi-plus-lg me-1"></i> Add Certification</a>
 </div>
 
 <div class="admin-card p-3 mb-3">
@@ -26,7 +29,7 @@
             </select>
         </div>
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
+            <button type="submit" class="btn btn-sm btn-outline-brand">Filter</button>
         </div>
     </form>
 </div>
@@ -39,24 +42,36 @@
                     <th>Order</th>
                     <th>Certification</th>
                     <th>Issuer</th>
-                    <th>Dates</th>
+                    <th>Verification</th>
                     <th>Status</th>
                     <th class="text-end">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if ($items === []): ?>
-                    <tr><td colspan="6" class="text-center text-secondary py-4">No certifications recorded yet.</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted-custom py-4">No certifications recorded yet.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($items as $item): ?>
                     <tr>
-                        <td><?= (int) $item['display_order'] ?></td>
-                        <td><strong><?= e($item['name']) ?></strong></td>
+                        <td class="font-mono-code small"><?= (int) $item['display_order'] ?></td>
+                        <td>
+                            <strong><?= e($item['name']) ?></strong>
+                            <?php if (!empty($item['issue_date'])): ?>
+                                <div class="small text-muted-custom">Issued <?= e(format_date($item['issue_date'], 'M Y')) ?></div>
+                            <?php endif; ?>
+                        </td>
                         <td><?= e($item['issuing_organization']) ?></td>
-                        <td class="small"><?= e(format_date($item['issue_date'] ?? null, 'M Y')) ?></td>
+                        <td class="small">
+                            <?php if (!empty($item['verification_url'])): ?>
+                                <a href="<?= e($item['verification_url']) ?>" target="_blank" rel="noopener noreferrer">Verify &nearr;</a>
+                            <?php endif; ?>
+                            <?php if (!empty($item['certificate_file'])): ?>
+                                <a href="<?= e(upload_url($item['certificate_file']) ?? '#') ?>" target="_blank" class="ms-2">File &nearr;</a>
+                            <?php endif; ?>
+                        </td>
                         <td><?= (int) $item['is_visible'] === 1 ? '<span class="badge text-bg-success">Visible</span>' : '<span class="badge text-bg-secondary">Hidden</span>' ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="/admin/certifications/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="/admin/certifications/<?= (int) $item['id'] ?>/edit" class="btn btn-sm btn-outline-brand">Edit</a>
                             <form method="POST" action="/admin/certifications/<?= (int) $item['id'] ?>/delete" class="d-inline" data-confirm="Delete certification '<?= e($item['name']) ?>'?">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

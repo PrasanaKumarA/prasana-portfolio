@@ -1,70 +1,183 @@
-:root,
-[data-theme="dark"] {
-    --admin-bg: #070d1d;
-    --admin-sidebar: #0b142a;
-    --admin-surface: #111f3f;
-    --admin-border: rgba(148, 163, 184, 0.16);
-    --admin-text: #f1f5f9;
-    --admin-muted: #94a3b8;
-    --admin-accent: #3b82f6;
-}
-
-[data-theme="light"] {
-    --admin-bg: #f1f5f9;
-    --admin-sidebar: #0f172a;
-    --admin-surface: #ffffff;
-    --admin-border: #e2e8f0;
-    --admin-text: #0f172a;
-    --admin-muted: #64748b;
-    --admin-accent: #2563eb;
-}
+/* ==========================================================================
+   PRASANA KUMAR A — ADMIN CMS SaaS DESIGN SYSTEM
+   Shared Midnight Navy + Electric Blue + Violet Tokens
+   ========================================================================== */
 
 body.admin-body {
-    background-color: var(--admin-bg);
-    color: var(--admin-text);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 .admin-wrapper {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
 
+/* Sidebar */
 .admin-sidebar {
-    width: 265px;
+    width: 268px;
     flex-shrink: 0;
-    background-color: var(--admin-sidebar);
-    color: #e2e8f0;
-    border-right: 1px solid rgba(148, 163, 184, 0.15);
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
+    transition: width var(--transition-base), transform var(--transition-base);
+    z-index: 1050;
 }
 
-.admin-sidebar .nav-link {
-    color: #cbd5e1;
-    border-radius: 0.45rem;
-    padding: 0.5rem 0.78rem;
-    font-size: 0.9rem;
+.admin-sidebar-brand {
+    padding: 1rem 1rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    justify-content: space-between;
+    gap: 0.5rem;
 }
 
-.admin-sidebar .nav-link:hover,
-.admin-sidebar .nav-link.active {
-    background-color: rgba(59, 130, 246, 0.22);
+.admin-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.admin-monogram {
+    width: 32px;
+    height: 32px;
+    border-radius: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
     color: #fff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+}
+
+.admin-sidebar-nav {
+    padding: 0.75rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
 }
 
 .admin-sidebar-section {
-    font-size: 0.72rem;
-    letter-spacing: 0.09em;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #94a3b8;
-    padding: 0.75rem 0.75rem 0.25rem;
+    color: var(--text-muted);
+    padding: 0.85rem 0.65rem 0.25rem;
     font-weight: 700;
+    white-space: nowrap;
 }
 
+.admin-sidebar .nav-link {
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    padding: 0.52rem 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.admin-sidebar .nav-link i {
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--text-primary);
+}
+
+.admin-sidebar .nav-link:hover i {
+    color: var(--accent-primary);
+}
+
+.admin-sidebar .nav-link.active {
+    background: linear-gradient(90deg, var(--accent-primary-soft), var(--accent-secondary-soft));
+    color: var(--accent-primary);
+    font-weight: 600;
+    border: 1px solid var(--border-accent);
+}
+
+.admin-sidebar .nav-link.active i {
+    color: var(--accent-primary);
+}
+
+.admin-sidebar-footer {
+    padding: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* Desktop Collapsible Rail State */
+@media (min-width: 992px) {
+    body.admin-sidebar-collapsed .admin-sidebar {
+        width: 76px;
+    }
+    body.admin-sidebar-collapsed .admin-sidebar .sidebar-label,
+    body.admin-sidebar-collapsed .admin-sidebar .admin-sidebar-section,
+    body.admin-sidebar-collapsed .admin-sidebar .sidebar-badge {
+        display: none;
+    }
+    body.admin-sidebar-collapsed .admin-sidebar .nav-link {
+        justify-content: center;
+        padding: 0.62rem;
+    }
+    body.admin-sidebar-collapsed .admin-sidebar-brand {
+        justify-content: center;
+    }
+    body.admin-sidebar-collapsed .admin-wordmark span:not(.admin-monogram) {
+        display: none;
+    }
+}
+
+/* Mobile Sidebar Drawer */
+.admin-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(2px);
+    z-index: 1040;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+    }
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+    .admin-backdrop.open {
+        display: block;
+    }
+}
+
+/* Main Workspace & Topbar */
 .admin-main {
     flex: 1 1 auto;
     min-width: 0;
@@ -73,34 +186,92 @@ body.admin-body {
 }
 
 .admin-topbar {
-    background-color: var(--admin-surface);
-    border-bottom: 1px solid var(--admin-border);
-    padding: 0.8rem 1.25rem;
+    background-color: var(--bg-nav);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.8rem 1.35rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
 }
 
 .admin-card {
-    background-color: var(--admin-surface);
-    border: 1px solid var(--admin-border);
-    border-radius: 0.75rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
 }
 
 .admin-stat-card {
-    background-color: var(--admin-surface);
-    border: 1px solid var(--admin-border);
-    border-radius: 0.75rem;
-    padding: 1.15rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.2rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-@media (max-width: 991.98px) {
-    .admin-sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: -280px;
-        z-index: 1050;
-        transition: left 0.2s ease;
-    }
-    .admin-sidebar.open {
-        left: 0;
-    }
+.admin-stat-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.admin-stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-primary-soft);
+    color: var(--accent-primary);
+}
+
+.admin-welcome-banner {
+    background: linear-gradient(120deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+}
+
+/* Theme-consistent Tables */
+.admin-card .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+    --bs-table-hover-bg: var(--bg-surface-hover);
+    --bs-table-hover-color: var(--text-primary);
+}
+
+.admin-card .table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+    border-bottom-width: 1px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.admin-card .table tbody td {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    vertical-align: middle;
+}
+
+/* Auth Pages */
+.auth-body {
+    background-color: var(--bg-canvas);
+    background-image: var(--hero-ambient);
+    color: var(--text-primary);
+}
+
+.auth-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
 }
